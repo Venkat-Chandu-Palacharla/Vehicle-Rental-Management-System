@@ -115,40 +115,8 @@ Inheritance is not used because the current project entities do not
 require a meaningful parent-child relationship. It is better not to add
 inheritance only to demonstrate the concept.
 Project Structure
-Vehicle_Rental_Management_System/
-│
-├── main.py
-├── README.md
-│
-├── models/
-│   ├── __init__.py
-│   ├── vehicle.py
-│   ├── customer.py
-│   ├── rental.py
-│   └── payment.py
-│
-├── management/
-│   ├── __init__.py
-│   ├── vehicle_management.py
-│   ├── customer_management.py
-│   ├── rental_management.py
-│   └── payment_management.py
-│
-├── utils/
-│   ├── __init__.py
-│   ├── validation.py
-│   ├── file_handler.py
-│   └── identifiers.py
-│
-├── data/
-│   ├── vehicles.json
-│   ├── customers.json
-│   ├── rentals.json
-│   └── payments.json
-│
-└── tests/
-    ├── __init__.py
-    └── test_system.py
+<img width="745" height="853" alt="image" src="https://github.com/user-attachments/assets/90daa814-0ff5-48f2-b2a6-0d41c1d15fce" />
+
 Important Files and Folders
   File / Folder                       Responsibility
   main.py                           Application entry point, menus, and
