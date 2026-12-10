@@ -1,0 +1,13 @@
+[
+  {
+    "rental_id": "R0001",
+    "customer_id": "C0001",
+    "vehicle_id": "V0001",
+    "rental_date": "2026-12-10",
+    "number_of_days": 3,
+    "due_date": "2026-12-13",
+    "total_amount": "5400.00",
+    "status": "Rented",
+    "return_date": null
+  }
+]
