@@ -1,116 +1,105 @@
-🚗 Vehicle Rental Management System
-Python Console-Based Application
+# 🚗 Vehicle Rental Management System
 
-A menu-driven Python console application that manages the daily operations of a vehicle rental business, including vehicle inventory, customer registration, rentals, returns, and bill payments. Records are stored locally in JSON files, so no database server is required.
-📑 Table of Contents
-- Project Description
-- Project Objectives
-- Key Features
-- Technologies Used
-- System Architecture
-- Project Folder Structure
-- Installation and Setup
-- How to Run the Project
-- Application Screenshots
-- Modules Explanation
-- JSON Data Storage
-- Validation and Exception Handling
-- Testing
-- Demo Login Credentials
-- Future Enhancements
-- Limitations
-- Author
-- License
-📌 Project Description
-The Vehicle Rental Management System is a menu-driven Python console application designed to simplify vehicle rental operations. It helps an administrator manage vehicle records, customer details, rental bookings, vehicle returns, payments, and rental history.
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Interface](https://img.shields.io/badge/Interface-Console-lightgrey)
+![Storage](https://img.shields.io/badge/Storage-JSON-orange)
+![Dependencies](https://img.shields.io/badge/Dependencies-None-brightgreen)
 
-The application uses Object-Oriented Programming (OOP) to organize the code into models and management modules. It stores information in local JSON files, allowing records to remain available between application runs without requiring a database server.
-🎯 Project Objectives
+<a id="description"></a>
+
+## 📌 Project Description
+
+A menu-driven Python console application that manages the daily work of a vehicle rental business: vehicle inventory, customer registration, rentals, returns and bill payments. Records are stored locally in JSON files, so no database server is needed.
+
+## 📑 Table of Contents
+
+- [Project Description](#description)
+- [Project Objectives](#objectives)
+- [Key Features](#features)
+- [Technologies Used](#technologies)
+- [System Architecture](#architecture)
+- [Project Folder Structure](#structure)
+- [Installation & Setup](#installation)
+- [How to Run the Project](#run)
+- [Application Screenshots](#screenshots)
+- [Modules Explanation](#modules)
+- [JSON Data Storage](#storage)
+- [Validation & Exception Handling](#validation)
+- [Testing](#testing)
+- [Demo Login Credentials](#login)
+- [Future Enhancements](#future)
+- [Limitations](#limitations)
+- [Author](#author)
+- [License](#license)
+
+<a id="objectives"></a>
+
+## 🎯 Project Objectives
+
 - Replace manual rental record keeping with a simple digital system.
-- Prevent an already-rented vehicle from being rented again.
-- Calculate rental bills based on the rental duration and daily rate.
-- Preserve application data between runs.
-- Demonstrate Python concepts such as OOP, file handling, JSON serialization, and input validation.
-✨ Key Features
-- Customer registration, search, and update.
-- Add, view, search, update, and delete vehicles.
-- Duplicate vehicle registration number detection.
-- Vehicle rental and return with availability tracking.
-- Rental bill calculation using rental days × daily rate.
-- Payment recording through Cash, UPI, or Card.
-- Payment receipts.
-- Rental history, unpaid bills, and payment history.
-- Admin login for protected management menus.
-🛠️ Technologies Used
-Technology	Purpose
-Python 3.10+	Core programming language
-json	JSON data serialization and deserialization
-pathlib, tempfile, os	File paths and safe file operations
-decimal	Currency calculations
-datetime	Rental, due, return, and payment dates
-re	Input validation using regular expressions
-unittest	Unit testing
+- Prevent a rented vehicle from being rented again.
+- Calculate rental bills accurately.
+- Keep data between application runs.
+- Demonstrate object-oriented programming, file handling and validation in Python.
 
+<a id="features"></a>
 
-The application is a Python console project. It does not use a web framework or a database server.
+## ✨ Key Features
 
-🏗️ System Architecture
-The application follows a modular structure. The main program receives user input and passes operations to the management modules. These modules apply the application rules, use model classes to represent records, call utility functions, and store information in JSON files.
+- Customer registration, search and update
+- Vehicle add, view, search, update and delete
+- Duplicate registration number detection
+- Vehicle rental and return with availability tracking
+- Bill calculation (`days × daily rate`)
+- Payment by Cash, UPI or Card, with receipts
+- Rental history, unpaid bills and payment history
+- Admin login for management menus
+
+<a id="technologies"></a>
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| Python 3.10+ | Programming language |
+| `json`, `pathlib`, `tempfile`, `os` | Data storage and safe file writing |
+| `decimal` | Currency calculations |
+| `datetime` | Rental, due, return and payment dates |
+| `re` | Input validation |
+| `unittest` | Testing |
+
+<a id="architecture"></a>
+
+## 🏗️ System Architecture
+
 ```mermaid
 flowchart TD
-    A[User] --> B[main.py<br/>Console Menus]
-    B --> C[Management Layer]
-    C --> D[Models Layer]
-    C --> E[Utility Layer]
-    E --> F[JsonFileStore]
-    F --> G[(JSON Data Files)]
-    H[Unittest Module] -. Tests .-> C
-    H -. Tests .-> F
-
-    subgraph Management
-        C1[Vehicle Management]
-        C2[Customer Management]
-        C3[Rental Management]
-        C4[Payment Management]
+    User([User]) <--> Main["main.py<br/>menus, input and output"]
+    Main --> Mgmt
+    subgraph Mgmt["management/"]
+        VM[VehicleManagement]
+        CM[CustomerManagement]
+        RM[RentalManagement]
+        PM[PaymentManagement]
     end
-
-    subgraph Models
-        D1[Vehicle]
-        D2[Customer]
-        D3[Rental]
-        D4[Payment]
-    end
-
-    subgraph Utilities
-        E1[Validation]
-        E2[ID Generator]
-        E3[File Handler]
-    end
-
-    subgraph Storage
-        G1[vehicles.json]
-        G2[customers.json]
-        G3[rentals.json]
-        G4[payments.json]
-    end
-
-    C --> C1
-    C --> C2
-    C --> C3
-    C --> C4
-    D --> D1
-    D --> D2
-    D --> D3
-    D --> D4
-    E --> E1
-    E --> E2
-    E --> E3
-    G --> G1
-    G --> G2
-    G --> G3
-    G --> G4
+    RM --> VM
+    RM --> CM
+    PM --> RM
+    PM --> CM
+    Mgmt --> Models["models/<br/>Vehicle, Customer, Rental, Payment"]
+    Main -->|validates input| Utils
+    Mgmt -->|validation and IDs| Utils["utils/<br/>validation.py, identifiers.py"]
+    Mgmt -->|load and save| Store["utils/file_handler.py<br/>JsonFileStore"]
+    Store <--> Data[("data/<br/>vehicles, customers,<br/>rentals, payments .json")]
 ```
-📂 Project Folder Structure
+
+`main.py` passes each request to a management class. The management classes apply the business rules, use model objects to represent records, and save changes through `JsonFileStore`.
+
+<a id="structure"></a>
+
+## 📂 Project Folder Structure
+
+```text
 Vehicle-Rental-Management-System/
 ├── main.py
 ├── README.md
@@ -139,77 +128,101 @@ Vehicle-Rental-Management-System/
 └── tests/
     ├── __init__.py
     └── test_system.py
-⚙️ Installation & Setup
-Prerequisites
-- Python 3.10 or later.
-- Git (to clone the repository).
-Clone the repository
-git clone https://github.com/Venkat-Chandu-Palacharla/Vehicle-Rental-Management-System.git
-cd Vehicle-Rental-Management-System
-No third-party Python packages are required if the project uses only the Python standard library.
-▶️ How to Run the Project
-From the project root directory, run:
+```
+
+<a id="installation"></a>
+
+## ⚙️ Installation & Setup
+
+1. Install [Python 3.10 or later](https://www.python.org/downloads/).
+2. Clone the repository and open the project folder:
+
+   ```bash
+   git clone https://github.com/Venkat-Chandu-Palacharla/Vehicle-Rental-Management-System.git
+   cd Vehicle-Rental-Management-System
+   ```
+
+No packages need to be installed.
+
+<a id="run"></a>
+
+## ▶️ How to Run the Project
+
+```bash
 python main.py
-On some macOS or Linux systems, use:
-python3 main.py
-Typical workflow:
+```
 
-Admin login → Add vehicle → Register customer → Rent vehicle → Record payment → Return vehicle.
-📸 Application Screenshots
-Add screenshots of the application running in your terminal. Store the image files in a folder named screenshots in the project root.
+On macOS or Linux, you may need `python3`.
 
-Suggested folder layout:
-screenshots/
-├── main-menu.png
-├── vehicle-management.png
-├── customer-registration.png
-├── rental-booking.png
-├── payment-receipt.png
-├── vehicle-return.png
-└── unit-test-results.png
-Replace or keep the image references below to match the screenshot files you actually add.
-Main Menu and Admin Login
+**Typical workflow:** Admin login → add vehicle → register customer → rent vehicle → collect payment → return vehicle.
 
-Vehicle Management
+<a id="screenshots"></a>
 
-Customer Registration
+## 📸 Application Screenshots
 
-Rental Booking
+Images of the application's terminal output, using sample data.
 
-Payment Receipt
+### Main menu and admin login
 
-Vehicle Return
+![Main menu and admin login](screenshots/01-main-menu-login.png)
 
-Unit Test Results
+### Add a vehicle
 
-The screenshot links will display images after the corresponding files are added to the screenshots/ folder and pushed to GitHub. Use sample data only; do not include real customer personal information.
+![Add a vehicle](screenshots/02-add-vehicle.png)
 
-📦 Modules Explanation
-Module	Responsibility
-main.py	Application entry point, menus, and user interaction
-models/vehicle.py	Vehicle details and availability
-models/customer.py	Customer contact and licence details
-models/rental.py	Rental dates, amount, and status
-models/payment.py	Payment details and supported payment methods
-management/vehicle_management.py	Vehicle management operations
-management/customer_management.py	Customer registration and updates
-management/rental_management.py	Rental bookings, returns, and history
-management/payment_management.py	Bill payments and payment records
-utils/validation.py	Reusable input validation functions
-utils/file_handler.py	JSON data loading and saving
-utils/identifiers.py	Sequential ID generation
+### Register a customer
 
+![Register a customer](screenshots/03-register-customer.png)
 
-💾 JSON Data Storage
-The application stores records in four JSON files.
-File	Contents	Example ID
-vehicles.json	Vehicle records	V0001
-customers.json	Customer records	C0001
-rentals.json	Rental records	R0001
-payments.json	Payment records	P0001
+### Rent a vehicle
 
+![Rent a vehicle](screenshots/04-rent-vehicle.png)
 
-Example Vehicle Record
+### Payment receipt
+
+![Payment receipt](screenshots/05-payment-receipt.png)
+
+### Return a vehicle
+
+![Return a vehicle](screenshots/06-return-vehicle.png)
+
+### Unit test results
+
+![Unit test results](screenshots/07-unit-tests.png)
+
+<a id="modules"></a>
+
+## 📦 Modules Explanation
+
+| Module | Responsibility |
+|--------|----------------|
+| `main.py` | Entry point, menus and user input |
+| `models/vehicle.py` | Vehicle details and availability |
+| `models/customer.py` | Customer contact and licence details |
+| `models/rental.py` | Rental dates, amount and status |
+| `models/payment.py` | Payment details and allowed methods |
+| `management/vehicle_management.py` | Vehicle operations |
+| `management/customer_management.py` | Customer registration and updates |
+| `management/rental_management.py` | Renting, returning and history |
+| `management/payment_management.py` | Bill payment and payment records |
+| `utils/validation.py` | Reusable input validators |
+| `utils/file_handler.py` | Safe JSON loading and saving |
+| `utils/identifiers.py` | Sequential ID generation |
+
+<a id="storage"></a>
+
+## 💾 JSON Data Storage
+
+| File | Contents | ID format |
+|------|----------|-----------|
+| `vehicles.json` | Vehicle records | `V0001` |
+| `customers.json` | Customer records | `C0001` |
+| `rentals.json` | Rental records | `R0001` |
+| `payments.json` | Payment records | `P0001` |
+
+Example vehicle record:
+
+```json
 [
   {
     "vehicle_id": "V0001",
@@ -221,72 +234,86 @@ Example Vehicle Record
     "is_available": true
   }
 ]
-The file handler writes data to a temporary file before replacing the target file. This helps reduce the risk of leaving a partially written JSON file if a write operation fails. Missing data files can be created by the application.
-🛡️ Validation & Exception Handling
-The application validates user input before processing operations.
-Input	Validation rule
-Customer name	Must start with a letter
-Email	Must follow the accepted email format
-Mobile number	8–15 digits, optional +, and cannot start with 0
-Driving licence	6–20 letters, digits, /, or -
-Price	Must be greater than zero
-Rental days	Must be a positive whole number
-Payment	Must match the bill total and is accepted once per rental
+```
 
+Each file is written to a temporary file first and then replaced atomically. Missing files are created automatically.
 
-Additional error-handling behavior:
-- Invalid input raises ValueError and is displayed as a readable message.
-- File-related problems use the custom StorageError.
-- Corrupt JSON is reported rather than silently overwritten.
-- Pressing Ctrl+C at a menu exits without displaying a traceback.
-- At startup, vehicle availability is reconciled with active rentals.
-🧪 Testing
-The project uses Python's built-in unittest framework.
+<a id="validation"></a>
 
-Run the tests from the project root directory:
-python -m unittest discover -s tests -v
-The test suite is intended to cover areas such as:
-- Customer registration and validation.
-- Vehicle management.
-- Rental booking and return operations.
-- Payment processing.
-- Data persistence.
-- Handling corrupt JSON data.
-If reporting a test count or successful test result, update this section to match the latest output from your own test run.
-🔐 Demo Login Credentials
-If the default demonstration credentials are enabled in your copy of the project:
-Username	Password
-admin	admin123
+## 🛡️ Validation & Exception Handling
 
+| Input | Rule |
+|-------|------|
+| Customer name | Starts with a letter |
+| Email | Valid email format |
+| Mobile number | 8 to 15 digits, optional `+`, cannot start with 0 |
+| Driving licence | 6 to 20 letters, digits, `/` or `-` |
+| Price | Greater than zero |
+| Rental days | Positive whole number |
+| Payment | Must equal the bill total, once per rental |
 
-⚠️ These credentials are for demonstration only. Do not use default credentials in a real deployment.
+- Invalid input raises `ValueError`, shown as a readable message.
+- File problems raise the custom `StorageError`.
+- Corrupt JSON is reported and not overwritten.
+- `Ctrl+C` at a menu exits without a traceback.
+- At startup, vehicle availability is corrected to match active rentals.
 
-The application can also be configured using the following environment variables, if supported by the project:
-- VEHICLE_RENTAL_ADMIN_USER
-- VEHICLE_RENTAL_ADMIN_PASSWORD
-🚀 Future Enhancements
-Possible future improvements include:
-- Add a graphical user interface.
-- Add database storage, such as SQLite.
-- Introduce late-return charges.
-- Store passwords securely using password hashing.
-- Add user roles and a logout option.
-- Support advance vehicle booking.
-- Generate PDF invoices and revenue reports.
-⚠️ Limitations
-- The application is console-based.
-- Data is stored locally in JSON files.
-- It is designed for single-user operation and does not provide protection for simultaneous access.
-- Late-return charges are not implemented.
-- A vehicle can be returned before payment.
-- Deleting a vehicle with past rentals can affect the display of those rental details.
-- The latest vehicle ID may be reused after deletion, depending on the ID-generation logic.
-- Rental details may show the current daily rate rather than the rate originally charged.
-- Customers cannot be deleted.
-- A logout option is not available.
-👨‍💻 Author
-Venkat Chandu Palacharla
-- GitHub: @Venkat-Chandu-Palacharla
-- Repository: Vehicle Rental Management System
-📄 License
-No license has been specified for this project. Unless a license is added to the repository, reuse and redistribution permissions are not explicitly granted.
+<a id="testing"></a>
+
+## 🧪 Testing
+
+```bash
+python -m unittest discover -v
+```
+
+All 11 tests pass on Python 3.12. They cover registration, validation, renting, returning, payments, persistence and corrupt data. Temporary folders are used, so project data is not changed.
+
+<a id="login"></a>
+
+## 🔐 Demo Login Credentials
+
+| Username | Password |
+|----------|----------|
+| `admin` | `admin123` |
+
+Admin login is required for Vehicle Management, Customer Management and Payment Management. Override the defaults with the `VEHICLE_RENTAL_ADMIN_USER` and `VEHICLE_RENTAL_ADMIN_PASSWORD` environment variables.
+
+> ⚠️ These credentials are for demonstration only.
+
+<a id="future"></a>
+
+## 🚀 Future Enhancements
+
+- Graphical or web interface
+- Database storage such as SQLite
+- Late-return fees
+- Hashed passwords, user roles and logout
+- Advance booking
+- PDF invoices and revenue reports
+
+<a id="limitations"></a>
+
+## ⚠️ Limitations
+
+- Single-user application with no protection for simultaneous access
+- No late-return fees
+- A vehicle can be returned before payment
+- Deleting a vehicle with past rentals stops those rental details from displaying
+- Deleting the latest vehicle allows its ID to be reused
+- Rental details show the current daily rate, which may not match an older bill
+- Customers cannot be deleted
+- No logout option
+
+<a id="author"></a>
+
+## 👨‍💻 Author
+
+**Venkat Chandu Palacharla**  
+GitHub: [@Venkat-Chandu-Palacharla](https://github.com/Venkat-Chandu-Palacharla)  
+Repository: [Vehicle-Rental-Management-System](https://github.com/Venkat-Chandu-Palacharla/Vehicle-Rental-Management-System)
+
+<a id="license"></a>
+
+## 📄 License
+
+No license has been specified for this project.
