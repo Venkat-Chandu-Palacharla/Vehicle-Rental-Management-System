@@ -1,11 +1,6 @@
 # 🚗 Vehicle Rental Management System
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Interface](https://img.shields.io/badge/Interface-Console-lightgrey)
-![Storage](https://img.shields.io/badge/Storage-JSON-orange)
-![Dependencies](https://img.shields.io/badge/Dependencies-None-brightgreen)
 
-<a id="description"></a>
 
 ## 📌 Project Description
 
