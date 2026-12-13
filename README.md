@@ -16,7 +16,6 @@ A menu-driven Python console application that manages the daily work of a vehicl
 - [Project Folder Structure](#structure)
 - [Installation & Setup](#installation)
 - [How to Run the Project](#run)
-- [Application Screenshots](#screenshots)
 - [Modules Explanation](#modules)
 - [JSON Data Storage](#storage)
 - [Validation & Exception Handling](#validation)
@@ -153,39 +152,6 @@ On macOS or Linux, you may need `python3`.
 
 <a id="screenshots"></a>
 
-## 📸 Application Screenshots
-
-Images of the application's terminal output, using sample data.
-
-### Main menu and admin login
-
-![Main menu and admin login](screenshots/01-main-menu-login.png)
-
-### Add a vehicle
-
-![Add a vehicle](screenshots/02-add-vehicle.png)
-
-### Register a customer
-
-![Register a customer](screenshots/03-register-customer.png)
-
-### Rent a vehicle
-
-![Rent a vehicle](screenshots/04-rent-vehicle.png)
-
-### Payment receipt
-
-![Payment receipt](screenshots/05-payment-receipt.png)
-
-### Return a vehicle
-
-![Return a vehicle](screenshots/06-return-vehicle.png)
-
-### Unit test results
-
-![Unit test results](screenshots/07-unit-tests.png)
-
-<a id="modules"></a>
 
 ## 📦 Modules Explanation
 
